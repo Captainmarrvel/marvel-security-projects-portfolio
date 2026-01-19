@@ -1,0 +1,48 @@
+services:
+  ghostline:
+    build:
+      context: .
+      dockerfile: services/backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      LOG_ROOT: /data
+      RULES_PATH: /detections/rules.yml
+    volumes:
+      - ./data:/data
+      - ./detections:/detections
+      - ./web:/app/web
+    restart: unless-stopped
+
+  cowrie:
+    image: ghcr.io/cowrie/cowrie:latest
+    profiles: ["honeypot"]
+    ports:
+      - "2222:2222"
+    volumes:
+      - ./data/raw/cowrie:/cowrie/cowrie-git/var/log/cowrie
+    restart: unless-stopped
+
+  suricata:
+    image: jasonish/suricata:latest
+    profiles: ["honeypot"]
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./data/raw/suricata:/var/log/suricata
+    command: ["-i", "eth0"]
+    restart: unless-stopped
+
+  zeek:
+    image: blacktop/zeek:latest
+    profiles: ["honeypot"]
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      ZEEK_LOG_DIR: /logs
+    volumes:
+      - ./data/raw/zeek:/logs
+    command: ["-i", "eth0"]
+    restart: unless-stopped

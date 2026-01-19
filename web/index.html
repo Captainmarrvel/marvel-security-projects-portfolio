@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ghostline Honeypot Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere"></div>
+    <header class="hero">
+      <div class="hero-left">
+        <p class="kicker">Honeypot + SIEM Pipeline</p>
+        <h1>Ghostline</h1>
+        <p class="subtitle">
+          A defensive lab that merges Cowrie, Suricata, and Zeek telemetry into a
+          single narrative so analysts can study intent, speed, and tools.
+        </p>
+        <div class="hero-meta">
+          <span class="chip">Local only</span>
+          <span class="chip">Detections in YAML</span>
+          <span class="chip">SQLite event store</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="stat-block">
+          <p class="stat-label">Events Ingested</p>
+          <p class="stat-value" id="total-events">0</p>
+          <p class="stat-foot" id="updated-at">Updated just now</p>
+        </div>
+        <div class="stat-block">
+          <p class="stat-label">Unique Sources</p>
+          <p class="stat-value" id="unique-sources">0</p>
+          <p class="stat-foot">Rolling 24h view</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel-grid">
+        <div class="panel" data-delay="0">
+          <h2>Top Source IPs</h2>
+          <ul class="list" id="top-sources"></ul>
+        </div>
+        <div class="panel" data-delay="0.05">
+          <h2>Top Cowrie Commands</h2>
+          <ul class="list" id="top-commands"></ul>
+        </div>
+        <div class="panel" data-delay="0.1">
+          <h2>Top Suricata Signatures</h2>
+          <ul class="list" id="top-signatures"></ul>
+        </div>
+      </section>
+
+      <section class="wide-grid">
+        <div class="panel" data-delay="0.15">
+          <div class="panel-head">
+            <h2>Recent Events</h2>
+            <span class="hint">Normalized across sources</span>
+          </div>
+          <div class="feed" id="recent-events"></div>
+        </div>
+        <div class="panel" data-delay="0.2">
+          <div class="panel-head">
+            <h2>Detections</h2>
+            <span class="hint">Rules in detections/rules.yml</span>
+          </div>
+          <div class="feed" id="alerts"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ghostline is for defensive research only. Use it on systems you own.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

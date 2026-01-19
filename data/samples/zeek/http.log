@@ -1,0 +1,11 @@
+#separator \x09
+#set_separator ,
+#empty_field (empty)
+#unset_field -
+#path http
+#open 2025-02-18-10-15-00
+#fields ts uid id.orig_h id.orig_p id.resp_h id.resp_p trans_depth method host uri referrer user_agent status_code status_msg info_code info_msg tags username password proxied orig_fuids orig_mime_types resp_fuids resp_mime_types
+#types time string addr port addr port count string string string string string count string count string set[string] string string set[string] vector[string] vector[string] vector[string] vector[string]
+1708251310.120000	C1x9y7z8	198.51.100.23	54110	192.0.2.10	80	1	GET	example.internal	/admin	-	Mozilla/5.0	401	Unauthorized	-	-	-	-	-	-	-	-	-	-
+1708251325.880000	C1x9y7z8	198.51.100.23	54110	192.0.2.10	80	1	GET	example.internal	/.git/config	-	Mozilla/5.0	404	Not Found	-	-	-	-	-	-	-	-	-	-
+#close 2025-02-18-10-19-00

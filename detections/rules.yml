@@ -1,0 +1,38 @@
+- id: brute_force_ssh
+  title: Brute force SSH logins
+  match:
+    source: cowrie
+    event_type: cowrie.login.failed
+  threshold:
+    field: src_ip
+    count: 5
+    window_minutes: 10
+  severity: high
+  tags: [bruteforce, ssh]
+
+- id: post_auth_discovery
+  title: Post-auth discovery commands
+  match:
+    source: cowrie
+    event_type: cowrie.command.input
+    command_contains: ["uname", "id", "whoami", "cat /etc/passwd", "ls -la"]
+  severity: medium
+  tags: [post-auth, discovery]
+
+- id: suricata_recon
+  title: Reconnaissance signatures
+  match:
+    source: suricata
+    event_type: alert
+    signature_contains: ["scan", "sweep", "recon", "suspicious"]
+  severity: medium
+  tags: [recon]
+
+- id: zeek_web_enum
+  title: Web enumeration paths
+  match:
+    source: zeek
+    event_type: http
+    uri_contains: ["/admin", "/wp-login", "/.git", "/.env"]
+  severity: low
+  tags: [web, enumeration]
